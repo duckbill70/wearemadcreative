@@ -63,5 +63,13 @@ export default defineConfig(({ mode }) => {
     css: {
       modules: { generateScopedName: 'mc-[local]-[hash:base64:5]' },
     },
+    build: {
+      rollupOptions: {
+        input: {
+          home: fileURLToPath(new URL('./index.html', import.meta.url)),
+          privacy: fileURLToPath(new URL('./privacy/index.html', import.meta.url)),
+        },
+      },
+    },
   };
 });

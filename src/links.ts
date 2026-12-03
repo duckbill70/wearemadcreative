@@ -11,15 +11,18 @@ export const links = {
   home: '/',
   // Working assumption from the brief
   clientLogin: 'https://portal.wearemadcreative.com',
-  // Single page with anchors for now; Journal is assumed to become its own route
+  // The portal isn't live yet, so "Client login" shows greyed out and disabled. Set to true to switch it on.
+  clientLoginEnabled: false,
+  // Home-page sections are absolute (/#…) so they also work from other pages; Journal is assumed
+  // to become its own route
   nav: [
-    { id: 'services', label: 'Services', href: '#services' },
-    { id: 'work', label: 'Work', href: '#work' },
-    { id: 'mentoring', label: 'Mentoring', href: '#mentoring' },
+    { id: 'services', label: 'Services', href: '/#services' },
+    { id: 'work', label: 'Work', href: '/#work' },
+    { id: 'mentoring', label: 'Mentoring', href: '/#mentoring' },
     { id: 'journal', label: 'Journal', href: '/journal/' },
-    { id: 'about', label: 'About', href: '#about' },
+    { id: 'about', label: 'About', href: '/#about' },
   ],
-  startProject: '#contact',
+  startProject: '/#contact',
   // Until a booking tool is chosen, a discovery call is booked by email
   discoveryCall: `mailto:${email}?subject=${encodeURIComponent('Discovery call')}`,
   chat: `mailto:${email}?subject=${encodeURIComponent('Hello madcreative')}`,
@@ -27,4 +30,4 @@ export const links = {
   privacy: '/privacy/',
   service: (slug: string) => `/services/${slug}/`,
   project: (slug: string) => `/work/${slug}/`,
-} as const;
+};

@@ -2,10 +2,31 @@ import { useEffect, useRef, useState } from 'react';
 import { links } from '../links';
 import styles from './Header.module.css';
 
-// The approved design shows Services as the current item.
-const CURRENT = 'services';
+type NavId = (typeof links.nav)[number]['id'];
 
-export function Header() {
+interface HeaderProps {
+  /** The nav item shown as current (the black pill). The approved home design shows Services. */
+  current?: NavId;
+}
+
+/** "Client login": greyed out and disabled until the portal is live (links.clientLoginEnabled). */
+function ClientLogin({ className, onClick }: { className: string; onClick?: () => void }) {
+  if (links.clientLoginEnabled) {
+    return (
+      <a className={className} href={links.clientLogin} onClick={onClick}>
+        Client login
+      </a>
+    );
+  }
+  // A link with no href isn't focusable or clickable; aria-disabled tells assistive tech it's unavailable.
+  return (
+    <a className={`${className} ${styles.disabled}`} role="link" aria-disabled="true" title="Client login is coming soon">
+      Client login
+    </a>
+  );
+}
+
+export function Header({ current }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -43,7 +64,7 @@ export function Header() {
             <li key={item.id}>
               <a
                 href={item.href}
-                className={`${styles.item} ${item.id === CURRENT ? styles.current : ''}`}
+                className={`${styles.item} ${item.id === current ? styles.current : ''}`}
                 onClick={close}
               >
                 {item.label}
@@ -51,15 +72,11 @@ export function Header() {
             </li>
           ))}
         </ul>
-        <a className={`${styles.login} ${styles.menuOnly}`} href={links.clientLogin} onClick={close}>
-          Client login
-        </a>
+        <ClientLogin className={`${styles.login} ${styles.menuOnly}`} onClick={close} />
       </nav>
 
       <div className={styles.actions}>
-        <a className={`${styles.login} ${styles.desktopOnly}`} href={links.clientLogin}>
-          Client login
-        </a>
+        <ClientLogin className={`${styles.login} ${styles.desktopOnly}`} />
         <a className={styles.cta} href={links.startProject}>
           Start your project
         </a>

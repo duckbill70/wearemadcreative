@@ -1,11 +1,15 @@
-import { StrictMode } from 'react';
+import { StrictMode, type ReactNode } from 'react';
 import { renderToString } from 'react-dom/server';
-import { App } from './App';
+import { HomePage } from './pages/HomePage';
+import { PrivacyPage } from './pages/PrivacyPage';
 
-export function render(): string {
-  return renderToString(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  );
+const PAGES: Record<string, () => ReactNode> = {
+  home: () => <HomePage />,
+  privacy: () => <PrivacyPage />,
+};
+
+export function render(page: string): string {
+  const make = PAGES[page];
+  if (!make) throw new Error(`Unknown page: ${page}`);
+  return renderToString(<StrictMode>{make()}</StrictMode>);
 }

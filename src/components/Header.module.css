@@ -62,6 +62,13 @@
   font-weight: 600;
 }
 
+.disabled,
+.disabled:hover {
+  color: var(--mc-ink-muted);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
 .cta {
   background: var(--mc-ink);
   color: #ffffff;
