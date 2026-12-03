@@ -1,0 +1,158 @@
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  padding: var(--mc-panel-pad-y) var(--mc-panel-pad-x);
+  border-radius: var(--mc-panel-radius);
+  background: var(--mc-ink);
+  color: #efefef;
+}
+
+/* Focus rings need to be light on the dark panel. */
+.panel :focus-visible {
+  outline-color: #efefef;
+}
+
+.left {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 14px;
+  letter-spacing: var(--mc-label-tracking);
+  text-transform: uppercase;
+  color: var(--mc-ink-muted);
+}
+
+.title {
+  margin: 16px 0 32px;
+  font-size: var(--mc-fs-h2-framework);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--mc-line-dark);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 20px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--mc-line-dark);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: left;
+  color: var(--mc-ink-tab-idle);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.tab:hover,
+.tab[aria-selected='true'] {
+  color: #ffffff;
+}
+
+.tabNum {
+  flex: none;
+  width: 40px;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--mc-ink-muted);
+}
+
+.stagePanel {
+  position: relative;
+  flex: 1 1 420px;
+  min-width: 0;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: var(--mc-radius-md);
+}
+
+.orbs {
+  position: absolute;
+  right: 20px;
+  top: 0;
+  width: 320px;
+  height: 320px;
+}
+
+.orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: opacity 0.4s ease;
+}
+
+.card {
+  position: relative;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--mc-radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.cardLabel {
+  font-size: 14px;
+  color: var(--mc-cta-bg);
+}
+
+.cardBody {
+  margin-top: 12px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+@media (max-width: 767px) {
+  .panel {
+    gap: 40px;
+  }
+
+  .left,
+  .stagePanel {
+    flex-basis: 100%;
+  }
+
+  .label {
+    letter-spacing: 0.4em;
+  }
+
+  .tab {
+    padding: 16px 0;
+    font-size: 24px; /* stays "large text" so the idle grey meets 3:1 */
+  }
+
+  .stagePanel {
+    min-height: 380px;
+  }
+
+  .orbs {
+    right: 50%;
+    width: 240px;
+    height: 240px;
+    transform: translateX(50%);
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .cardBody {
+    font-size: 19px;
+  }
+}

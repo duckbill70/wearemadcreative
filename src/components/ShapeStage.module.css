@@ -1,0 +1,117 @@
+.stage {
+  position: relative;
+  height: var(--mc-stage-h);
+  border-radius: var(--mc-panel-radius);
+  overflow: hidden;
+  background: var(--mc-hero-bg);
+  touch-action: pan-y; /* the page still scrolls when swiping over the shapes */
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.shape {
+  /* k as a length: clamp(stageWidth / 1296, 0.45, 1) × 1px, matching ShapeStage.tsx */
+  --kpx: clamp(0.45px, calc(100cqw / 1296), 1px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--w) * var(--kpx));
+  height: calc(var(--h) * var(--kpx));
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate3d(calc(var(--x) * var(--kpx)), calc(var(--y) * var(--kpx)), 0) rotate(calc(var(--rot) * 1deg));
+}
+
+.shape:focus-visible {
+  outline-offset: 3px;
+}
+
+.teal {
+  border-radius: 50%;
+  background: var(--mc-orb-teal);
+  box-shadow: var(--mc-shadow-teal);
+}
+
+.pink {
+  border-radius: 50%;
+  background: var(--mc-orb-pink);
+  box-shadow: var(--mc-shadow-pink);
+}
+
+.gold {
+  border-radius: 999px; /* 120px on the 230px-wide design: fully rounded ends at any scale */
+  background: var(--mc-capsule-gold);
+  box-shadow: var(--mc-shadow-gold);
+}
+
+.blue {
+  border-radius: 25.7%; /* 36px on the 140px design tile */
+  background: var(--mc-tile-blue);
+  box-shadow: var(--mc-shadow-blue);
+}
+
+.overlay {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 32px;
+  z-index: 1;
+  pointer-events: none; /* taps go through to the shapes */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  background: var(--mc-glass);
+  -webkit-backdrop-filter: blur(var(--mc-glass-blur));
+  backdrop-filter: blur(var(--mc-glass-blur));
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.award {
+  background: var(--mc-ink);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@media (max-width: 767px) {
+  .overlay {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    gap: 8px;
+  }
+
+  .pills {
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .award {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+}

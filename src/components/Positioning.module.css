@@ -1,0 +1,75 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 56fr);
+  gap: 56px;
+  padding: 120px 0 80px;
+}
+
+.title {
+  font-size: var(--mc-fs-h2);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--mc-ink-muted-heading);
+}
+
+.intro {
+  font-size: 20px;
+}
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+/* The design's number labels are #8C8C8C, which is below AA at this size; ink-soft per the brief. */
+.num {
+  color: var(--mc-ink-soft);
+  font-weight: 500;
+}
+
+.pointTitle {
+  margin: 10px 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pointBody {
+  font-size: 15px;
+  color: var(--mc-ink-soft);
+}
+
+@media (max-width: 1199px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding: 96px 0 64px;
+  }
+
+  .title {
+    max-width: 760px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    gap: 28px;
+    padding: 72px 0 48px;
+  }
+
+  .intro {
+    font-size: 18px;
+  }
+
+  .points {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 36px;
+  }
+}

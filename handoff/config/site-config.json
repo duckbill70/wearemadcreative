@@ -1,0 +1,46 @@
+{
+  "_readme": "Single source of truth for prices, allowances, hours and policies across the madcreative site and customer portal. Edit values here; every screen reads this file. Prices are in GBP and include VAT.",
+  "brand": {
+    "name": "madcreative",
+    "email": "hello@wearemadcreative.com",
+    "phone": null,
+    "location": "Kent"
+  },
+  "support": {
+    "humanHoursLabel": "Mon–Fri 9am–3pm",
+    "days": [1, 2, 3, 4, 5],
+    "openHour": 9,
+    "closeHour": 15
+  },
+  "currency": "£",
+  "pricesIncludeVat": true,
+  "changes": {
+    "minutesPerChange": 30,
+    "definition": "One change is up to 30 minutes of work. Bigger jobs use more than one change, and the assistant always tells you how many before it starts."
+  },
+  "plans": [
+    { "id": "starter", "name": "Starter", "priceMonthly": 59, "changesPerMonth": 2, "extras": "Basic site stats" },
+    { "id": "growth", "name": "Growth", "priceMonthly": 119, "changesPerMonth": 6, "extras": "Full stats and monthly insight" },
+    { "id": "pro", "name": "Pro", "priceMonthly": 229, "changesPerMonth": 14, "extras": "Priority turnaround and threat stats" }
+  ],
+  "topUp": {
+    "pack": { "changes": 4, "price": 150 },
+    "payAsYouGo": { "pricePerChange": 45 }
+  },
+  "buyout": {
+    "summary": "If you close your account, your site goes offline unless you buy it out. The buy-out fee falls the longer you’ve been with us.",
+    "tiers": [
+      { "upToMonth": 12, "multipleOfMonthlyFee": 6, "label": "First 12 months" },
+      { "upToMonth": 24, "multipleOfMonthlyFee": 3, "label": "Months 13–24" },
+      { "upToMonth": null, "multipleOfMonthlyFee": 0, "label": "After 24 months" }
+    ]
+  },
+  "mentoring": { "priceMonthly": 480, "sessions": 4, "sessionLengthHours": 1 },
+  "demo": {
+    "customer": "Harbour Street Bakery",
+    "planId": "growth",
+    "changesUsed": 3,
+    "renewalDate": "01/12/2026",
+    "monthsAsCustomer": 4
+  }
+}

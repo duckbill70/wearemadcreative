@@ -1,0 +1,17 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0 48px;
+  font-size: 14px;
+  color: var(--mc-ink-soft);
+}
+
+.footer a {
+  color: var(--mc-ink-soft);
+}
+
+.footer a:hover {
+  color: var(--mc-ink);
+}

@@ -1,0 +1,59 @@
+/* madcreative — design tokens for the R3 B "Soft Power" home page.
+   Font: Inter Tight (Google Fonts, weights 400/500/600/700). */
+:root {
+  /* Surfaces & ink */
+  --mc-bg: #EFEFEF;          /* page background */
+  --mc-surface: #FFFFFF;     /* cards, nav pill */
+  --mc-ink: #111111;         /* text, primary buttons, dark panels */
+  --mc-ink-soft: #4A4A4A;    /* body copy on light */
+  --mc-ink-muted: #8C8C8C;   /* the grey half of two-tone headlines, step numbers */
+  --mc-ink-tab-idle: #6E6E6E;/* inactive framework tabs on dark */
+  --mc-line: #CFCFCF;        /* dividers on light */
+  --mc-line-dark: #333333;   /* dividers on dark */
+  --mc-hero-bg: #DCE9EC;     /* floating-shapes stage */
+  --mc-cta-bg: #A8E1EC;      /* closing "Let's talk" panel, accent text on dark */
+  --mc-link-hover: #1F7F83;
+
+  /* Brand palette (orbs) */
+  --mc-teal: #39C0C4;
+  --mc-pink: #EFB2D9;
+  --mc-gold: #E9C46A;
+  --mc-lavender: #9DABE6;
+  --mc-green: #7FD3A6;
+
+  /* Glossy orb gradients: radial, light source top-left */
+  --mc-orb-teal: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #CFF1F4 20%, #39C0C4 58%, #146E72 100%);
+  --mc-orb-pink: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FBE1F0 20%, #EFB2D9 58%, #B9619A 100%);
+  --mc-orb-gold: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F6E7B8 20%, #E9C46A 58%, #A87F1F 100%);
+  --mc-orb-lavender: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #E1E6FB 20%, #9DABE6 58%, #4E5FB0 100%);
+  --mc-orb-green: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #D6F5E4 20%, #7FD3A6 58%, #2E8A5B 100%);
+  --mc-capsule-gold: linear-gradient(160deg, #FFFFFF 0%, #F6E7B8 35%, #E9C46A 80%);
+  --mc-tile-blue: linear-gradient(145deg, #FFFFFF, #CAD3F5 50%, #7D8FD8);
+
+  /* Soft coloured shadows under shapes */
+  --mc-shadow-teal: 40px 60px 90px rgba(20, 110, 114, .35);
+  --mc-shadow-pink: 30px 50px 80px rgba(185, 97, 154, .35);
+  --mc-shadow-gold: 30px 50px 80px rgba(160, 120, 30, .30);
+  --mc-shadow-blue: 20px 30px 60px rgba(70, 80, 160, .30);
+
+  /* Glass pills on the hero */
+  --mc-glass: rgba(255, 255, 255, .65);
+  --mc-glass-blur: 12px;
+
+  /* Type scale (desktop → mobile in the brief) */
+  --mc-font: 'Inter Tight', system-ui, sans-serif;
+  --mc-h1: 76px;   /* letter-spacing -0.045em, line-height 1.02, weight 600 */
+  --mc-h2: 56px;   /* -0.04em, 1.04, 600 */
+  --mc-h2-cta: 72px;
+  --mc-service-name: 40px;
+  --mc-body: 17px; /* line-height 1.5 */
+  --mc-label-tracking: 0.8em; /* spaced uppercase section labels, 15px, weight 500 */
+
+  /* Radii & layout */
+  --mc-radius-xl: 40px;  /* hero stage, dark framework panel, CTA panel */
+  --mc-radius-lg: 32px;  /* work cards, testimonials */
+  --mc-radius-md: 28px;  /* framework glass card */
+  --mc-radius-row: 24px; /* service row hover */
+  --mc-max-width: 1360px;
+  --mc-gutter: 32px;
+}

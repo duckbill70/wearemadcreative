@@ -1,0 +1,226 @@
+.header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.logo sup {
+  font-size: 11px;
+  line-height: 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--mc-surface);
+  border-radius: 999px;
+  padding: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.item {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.current,
+.current:hover {
+  background: var(--mc-ink);
+  color: #ffffff;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.login {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cta {
+  background: var(--mc-ink);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 14px 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cta:hover {
+  color: var(--mc-cta-bg);
+}
+
+.menuOnly,
+.menuButton {
+  display: none;
+}
+
+.menuButton {
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--mc-surface);
+  border: 0;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.burger,
+.burger::before,
+.burger::after {
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.2s;
+}
+
+.burger {
+  position: relative;
+}
+
+.burger::before,
+.burger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.burger::before {
+  top: -5px;
+}
+
+.burger::after {
+  top: 5px;
+}
+
+.menuButton[aria-expanded='true'] .burger {
+  background: transparent;
+}
+
+.menuButton[aria-expanded='true'] .burger::before {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menuButton[aria-expanded='true'] .burger::after {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Tablet: the nav pill drops to its own centred row so nothing crowds. */
+@media (max-width: 1099px) and (min-width: 768px) {
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Phones: navigation collapses into a disclosure menu; "Start your project" stays visible. */
+@media (max-width: 767px) {
+  .header {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .cta {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 12px;
+    background: var(--mc-surface);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(17, 17, 17, 0.14);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .list {
+    flex-direction: column;
+    padding: 0;
+    font-size: 18px;
+  }
+
+  .item {
+    padding: 12px 16px;
+  }
+
+  .menuOnly {
+    display: block;
+    padding: 4px 16px 12px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 374px) {
+  .logo {
+    font-size: 19px;
+  }
+
+  .cta {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+}
