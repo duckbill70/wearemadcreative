@@ -48,6 +48,8 @@ Agreed by Andrew on 07/12/2026.
 
 Everything Phase 1 depends on. No customer-facing features.
 
+**Progress (07/12/2026):** P0-4, P0-5, P0-6 and P0-7 done. Portal live at `portal.madcreative.online` (repo `madcreative-platform`); template at `madcreative-site-template` (a GitHub template repo) with the sample site on `harbour-street-bakery.wearemadcreative.workers.dev`. Page guides built (see §8). Still to do: P0-1, P0-3 (dashboard settings), P0-8, P0-9, and turning on email sending (`EMAIL_MODE=send`) once `madcreative.online` is set up in Cloudflare Email Service.
+
 | # | Task | Done when |
 |---|---|---|
 | P0-1 | Fix automatic builds: Cloudflare GitHub app has access to the repos; pushes to `main` build without a manual start | A push builds by itself |
@@ -58,7 +60,7 @@ Everything Phase 1 depends on. No customer-facing features.
 | P0-6 | Auth: email magic link + passkey (Better Auth on D1), 30-day trusted sessions, re-auth for billing and users, roles from manual §5.2, logged admin impersonation | Owner, team member and admin can each sign in |
 | P0-7 | `madcreative-site-template` from this repo's build setup, with `brief.md` and a sample "Harbour Street Bakery" site | A new repo from the template builds and deploys |
 | P0-8 | Agent sandbox: one reusable workflow, a fine-grained GitHub token per customer repo, path allow-list and maximum diff size checked in plain code after the agent runs | A test request that touches a forbidden path is refused |
-| P0-9 | Shared portal shell: sidebar component and page frame from the canvas board "Component — portal sidebar", reading `site-config.json` | Shell renders on mobile and desktop, axe clean |
+| P0-9 | Shared portal shell: sidebar component and page frame from the canvas board "Component — portal sidebar", reading `site-config.json`. The page frame has a place for each page's "How this page works" button (§8) | Shell renders on mobile and desktop, axe clean |
 
 ## 5. Phase 1 — Pilot (about 6–8 weeks; manual §8)
 
@@ -109,6 +111,8 @@ Exit: a new customer goes live without Andrew's involvement.
 
 ## 8. Running through every phase
 
+- **Page guides (Andrew, 07/12/2026):** every portal page where the customer can do something has a short step-by-step guide that opens on their first visit and points at each action, plus a "How this page works" button to replay it at any time. Use `usePageGuide()` in `apps/portal/src/guides.tsx`. "Seen" is stored per user (`user_guides`), so it isn't repeated on another device; admin support sessions never open guides or mark them seen. A page isn't done until its guide is written and checked on a phone. Applies to every portal page in Phases 1–3, including Onboarding.
+
 - **Tenant isolation:** every query goes through the tenant-scoped helper (P0-5); a test suite tries cross-tenant access on each API route.
 - **Agent safety:** emails, chat and uploads are untrusted; agents never hold Stripe write access, merge rights or deploy rights; every agent action goes in `audit_log`.
 - **Testing:** unit tests for billing and usage maths; Stripe webhooks tested with the Stripe CLI; Playwright plus axe on every portal page; a fixed set of sample requests replayed against the agents before each prompt change.
@@ -122,6 +126,7 @@ Exit: a new customer goes live without Andrew's involvement.
 | Hosting on Cloudflare **Pages** (§2.1 step 7, §2.3, §7) | This site runs on **Workers with static assets**; customer sites should match (D4) | Replace "Pages" with "Workers" |
 | Preview URLs (§2.1 step 4) | Need `workers.dev` switched on; it's currently off | Note that previews live on `workers.dev` with `noindex` |
 | Stats: Pages has no uptime figure (§6) | Still true on Workers; the 5-minute cron check stands | Change "Pages" to "Workers" |
+| No mention of in-portal help beyond the Help page (§5.3) | Every portal page with actions has a first-visit guide and a "How this page works" button (§8) | Add to §5.3 "All pages" |
 | Portal domain open (§11) | Agreed: `portal.madcreative.online` for now (D3) | Close the question; note the move to `portal.wearemadcreative.com` later |
 | D1 / Postgres and email provider open (§11) | Agreed: D1 and Cloudflare Email (D1, D2) | Close both questions |
 
