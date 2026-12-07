@@ -32,6 +32,7 @@ Agreed by Andrew on 07/12/2026.
 | D6 | One-off build fee | **Decide later**, before Phase 3 self-serve onboarding | Pilot customers are set up by hand; Checkout covers the monthly plan only until then |
 | D7 | Who can see previews | **Anyone with the link**: unguessable URL with `noindex`, opened from the portal or the email | No sign-in on the preview itself |
 | D8 | Agent models | **Mixed by job**: Opus 5.5 for Orchestrator and Builder, Sonnet 5.5 for QA, Haiku 5.5 for Intake and Comms | Reviewed once the pilot's cost-per-change figures are in (P1-9) |
+| D9 | When Stripe is connected | **Last in Phase 1**, once the service is shown to work with the pilots | Agreed 07/12/2026. Until then plans are set on each tenant by hand in the admin view, changes used are counted in the portal's own `usage` table, and pilots are not charged through the portal |
 
 ## 3. What gets built (repos)
 
@@ -66,18 +67,20 @@ Everything Phase 1 depends on. No customer-facing features.
 
 Three pilot customers. **Andrew approves every change before the customer sees it.** Exit: 3 pilots using it weekly.
 
+**Build order (D9: Stripe last):** P1-10 admin view (tenants and users are set up by hand) → P1-6 Requests and chat → P1-2 email intake → P1-3 agents → P1-4 QA → P1-7 Preview and approve → P1-5 Dashboard → P1-9 stats → P1-8 Billing (without Stripe) → P1-11 and P1-12 → P1-1 Stripe.
+
 | # | Task | Notes |
 |---|---|---|
-| P1-1 | Stripe: products for the three plans, Checkout, subscriptions, webhooks into the portal (signature-checked, idempotent), Stripe Tax for UK VAT | Prices read from `site-config.json`; Stripe price IDs stored next to them |
+| P1-1 | Stripe: products for the three plans, Checkout, subscriptions, webhooks into the portal (signature-checked, idempotent), Stripe Tax for UK VAT | **Built last (D9).** Prices read from `site-config.json`; Stripe price IDs stored next to them |
 | P1-2 | Email intake: Email Routing → email Worker → verify sender against `users` → queue | Treat every email as untrusted input (manual §2.4) |
 | P1-3 | Orchestrator + Intake & triage + Builder + Comms agents, each with only the MCP tools it needs | Andrew-approval gate on for everything |
 | P1-4 | QA reviewer: build, axe, Playwright screenshots at 375/768/1440 with a visual diff, risk score | Re-use the QA scripts from this repo's build |
 | P1-5 | Portal page 1 **Dashboard** | Health, last deploy, requests in flight with waiting preview pinned, allowance, "Request a change" |
 | P1-6 | Portal page 3 **Requests and chat** (chat, uploads to R2, request list, emailed requests in the same thread, "Talk to a person") | Chat streams from the Orchestrator |
 | P1-7 | Portal page 4 **Preview and approve** (device views, before/after slider, plain-English summary, approve or request changes; 14-day approval links) | Approve → merge → deploy is plain code, never an agent |
-| P1-8 | Portal page 6 **Billing**, Phase 1 version: plan, allowance, link to the Stripe Customer Portal | Top-ups come in Phase 2 |
+| P1-8 | Portal page 6 **Billing**, Phase 1 version: plan, allowance and changes used from the portal's own records | The Stripe Customer Portal link is added with P1-1; top-ups come in Phase 2 |
 | P1-9 | Basic stats: Web Analytics `siteTag` per site, nightly pull into `stats_daily`, uptime and SSL check every 5 minutes; cost per site and per change logged | Feeds the Dashboard snapshot |
-| P1-10 | Admin view (minimal): list of tenants and the approval queue for Andrew | Full admin view is Phase 3 |
+| P1-10 | Admin view (minimal): create and edit tenants (name, plan, repo, site address) and their users, and the approval queue for Andrew | Built first: with no Checkout, this is how pilots are set up. Full admin view is Phase 3 |
 | P1-11 | Turn on "Client login" on the marketing site (`clientLoginEnabled: true`), pointing at `portal.madcreative.online`; update the CORS rule in `public/_headers` to match | Only when the first pilot is live |
 | P1-12 | Launch checks: OWASP top 10 review, WCAG 2.2 AA, Dashboard under 2 s on 4G, GDPR DPA in sign-up, audit log on every approval and deploy | Gate for inviting pilots |
 
