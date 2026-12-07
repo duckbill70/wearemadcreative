@@ -120,7 +120,7 @@ Exit: a new customer goes live without Andrew's involvement.
 
 - **Tenant isolation:** every query goes through the tenant-scoped helper (P0-5); a test suite tries cross-tenant access on each API route.
 - **Agent safety:** emails, chat and uploads are untrusted; agents never hold Stripe write access, merge rights or deploy rights; every agent action goes in `audit_log`.
-- **Testing:** unit tests for billing and usage maths; Stripe webhooks tested with the Stripe CLI; Playwright plus axe on every portal page; a fixed set of sample requests replayed against the agents before each prompt change.
+- **Testing (Andrew, 07/12/2026):** every portal function and action is covered by automated tests Claude runs itself before calling anything done. Browser tests (`npm run e2e` in `madcreative-platform`, Playwright plus axe) drive the real portal at desktop and phone widths as each role, through the real email sign-in; API and rules tests run in Vitest; `npm run e2e:live` checks the live portal after each deploy; CI runs both on every push. A page or flow isn't done until its browser test is written. Also: unit tests for billing and usage maths; Stripe webhooks tested with the Stripe CLI; a fixed set of sample requests replayed against the agents before each prompt change.
 - **Config:** prices, allowances and policy wording only ever come from `site-config.json`. A test fails if a price appears hard-coded in a screen.
 - **UK English**, DD/MM/YYYY, GBP including VAT; no phone number anywhere.
 
