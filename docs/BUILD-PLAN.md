@@ -48,7 +48,7 @@ Agreed by Andrew on 07/12/2026.
 
 Everything Phase 1 depends on. No customer-facing features.
 
-**Progress (07/12/2026):** P0-1, P0-4, P0-5, P0-6 and P0-7 done; email sending is on (`EMAIL_MODE=send`, delivery to Microsoft 365 confirmed). Portal live at `portal.madcreative.online` (repo `madcreative-platform`); template at `madcreative-site-template` (a GitHub template repo) with the sample site on `harbour-street-bakery.wearemadcreative.workers.dev`. Page guides built (see §8). P0-8 done (`packages/guard` + `.github/workflows/agent-change.yml`): on 07/12/2026 a live run touching `.github/workflows/` was refused at the guard, and a content edit was pushed to its `mc/` branch. Tokens come from that App, minted per run and limited to one repo, instead of a hand-made fine-grained token per customer. P0-9 done: portal shell (sidebar, phone menu, page frame, nine page routes), axe clean at 375, 768 and 1280px. Still to do: P0-3 (dashboard settings), then Phase 1.
+**Progress (07/12/2026):** P0-1, P0-4, P0-5, P0-6 and P0-7 done; email sending is on (`EMAIL_MODE=send`, delivery to Microsoft 365 confirmed). Portal live at `portal.madcreative.online` (repo `madcreative-platform`); template at `madcreative-site-template` (a GitHub template repo) with the sample site on `harbour-street-bakery.wearemadcreative.workers.dev`. Page guides built (see §8). P0-8 done (`packages/guard` + `.github/workflows/agent-change.yml`): on 07/12/2026 a live run touching `.github/workflows/` was refused at the guard, and a content edit was pushed to its `mc/` branch. Tokens come from that App, minted per run and limited to one repo, instead of a hand-made fine-grained token per customer. P0-9 done: portal shell (sidebar, phone menu, page frame, nine page routes), axe clean at 375, 768 and 1280px. P0-3 done: a branch push gives a preview at `<branch>-<worker>.wearemadcreative.workers.dev` (e.g. `mc-<request id>-harbour-street-bakery…`), `noindex`. Wrangler runs the build itself (`build.command`) and the config has a `previews` block, because the dashboard runs `wrangler preview` (open beta) for non-main branches. Phase 0 complete; next is Phase 1.
 
 | # | Task | Done when |
 |---|---|---|
@@ -124,7 +124,7 @@ Exit: a new customer goes live without Andrew's involvement.
 | Manual says | Actually | Suggested manual update |
 |---|---|---|
 | Hosting on Cloudflare **Pages** (§2.1 step 7, §2.3, §7) | This site runs on **Workers with static assets**; customer sites should match (D4) | Replace "Pages" with "Workers" |
-| Preview URLs (§2.1 step 4) | Need `workers.dev` switched on; it's currently off | Note that previews live on `workers.dev` with `noindex` |
+| Preview URLs (§2.1 step 4) | Live on `workers.dev` (switched on, set in each `wrangler.jsonc`), one per branch | Note that previews live on `workers.dev` with `noindex` |
 | Stats: Pages has no uptime figure (§6) | Still true on Workers; the 5-minute cron check stands | Change "Pages" to "Workers" |
 | No mention of in-portal help beyond the Help page (§5.3) | Every portal page with actions has a first-visit guide and a "How this page works" button (§8) | Add to §5.3 "All pages" |
 | Portal domain open (§11) | Agreed: `portal.madcreative.online` for now (D3) | Close the question; note the move to `portal.wearemadcreative.com` later |

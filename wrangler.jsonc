@@ -5,6 +5,15 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wearemadcreative",
   "compatibility_date": "2026-12-03",
+  // Branch previews live on workers.dev; public/_headers marks them noindex. Set here so a deploy
+  // can't switch them off.
+  "workers_dev": true,
+  "preview_urls": true,
+  // Wrangler builds the site itself before every deploy, upload or preview, so branch builds don't
+  // depend on the build command set in the Cloudflare dashboard.
+  "build": { "command": "npm run build" },
+  // Lets Cloudflare's "wrangler preview" command (used for non-main branches) work.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
