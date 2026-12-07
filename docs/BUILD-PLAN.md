@@ -48,7 +48,7 @@ Agreed by Andrew on 07/12/2026.
 
 Everything Phase 1 depends on. No customer-facing features.
 
-**Progress (07/12/2026):** P0-1, P0-4, P0-5, P0-6 and P0-7 done; email sending is on (`EMAIL_MODE=send`, delivery to Microsoft 365 confirmed). Portal live at `portal.madcreative.online` (repo `madcreative-platform`); template at `madcreative-site-template` (a GitHub template repo) with the sample site on `harbour-street-bakery.wearemadcreative.workers.dev`. Page guides built (see §8). P0-8 built (`packages/guard` + `.github/workflows/agent-change.yml`, refusals proven in tests); its live run waits on the "madcreative agent" GitHub App. Tokens come from that App, minted per run and limited to one repo, instead of a hand-made fine-grained token per customer. Still to do: P0-3 (dashboard settings), P0-8 live run, P0-9.
+**Progress (07/12/2026):** P0-1, P0-4, P0-5, P0-6 and P0-7 done; email sending is on (`EMAIL_MODE=send`, delivery to Microsoft 365 confirmed). Portal live at `portal.madcreative.online` (repo `madcreative-platform`); template at `madcreative-site-template` (a GitHub template repo) with the sample site on `harbour-street-bakery.wearemadcreative.workers.dev`. Page guides built (see §8). P0-8 done (`packages/guard` + `.github/workflows/agent-change.yml`): on 07/12/2026 a live run touching `.github/workflows/` was refused at the guard, and a content edit was pushed to its `mc/` branch. Tokens come from that App, minted per run and limited to one repo, instead of a hand-made fine-grained token per customer. Still to do: P0-3 (dashboard settings), P0-9.
 
 | # | Task | Done when |
 |---|---|---|
