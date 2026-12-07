@@ -67,6 +67,8 @@ Everything Phase 1 depends on. No customer-facing features.
 
 Three pilot customers. **Andrew approves every change before the customer sees it.** Exit: 3 pilots using it weekly.
 
+**Progress (07/12/2026):** P1-10 part 1 done: admin view to add and edit customers and their people (welcome email, support sign-in, audit log). Its approval queue is added with P1-7.
+
 **Build order (D9: Stripe last):** P1-10 admin view (tenants and users are set up by hand) → P1-6 Requests and chat → P1-2 email intake → P1-3 agents → P1-4 QA → P1-7 Preview and approve → P1-5 Dashboard → P1-9 stats → P1-8 Billing (without Stripe) → P1-11 and P1-12 → P1-1 Stripe.
 
 | # | Task | Notes |
