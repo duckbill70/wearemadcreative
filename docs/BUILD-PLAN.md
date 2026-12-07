@@ -67,7 +67,7 @@ Everything Phase 1 depends on. No customer-facing features.
 
 Three pilot customers. **Andrew approves every change before the customer sees it.** Exit: 3 pilots using it weekly.
 
-**Progress (07/12/2026):** P1-10 part 1 done: admin view to add and edit customers and their people (welcome email, support sign-in, audit log). Its approval queue is added with P1-7.
+**Progress (07/12/2026):** P1-10 part 1 done: admin view to add and edit customers and their people (welcome email, support sign-in, audit log). Its approval queue is added with P1-7. P1-6 built: Requests and chat page (request list with status filters, chat per request, file uploads to R2, "Talk to a person", plan with "Yes, go ahead" that takes changes from the month's allowance, cancel gives them back). Until the agents arrive (P1-3), Andrew replies, sends each plan and moves requests along from the admin view; customers are emailed when there's a reply or a plan, and admins when a request needs them. The chat checks for replies every 15 seconds; streaming comes with the Orchestrator. Emailed requests will show in the same thread once P1-2 is built. Needs R2 switched on in the Cloudflare dashboard and the `madcreative-uploads` bucket before it deploys.
 
 **Build order (D9: Stripe last):** P1-10 admin view (tenants and users are set up by hand) → P1-6 Requests and chat → P1-2 email intake → P1-3 agents → P1-4 QA → P1-7 Preview and approve → P1-5 Dashboard → P1-9 stats → P1-8 Billing (without Stripe) → P1-11 and P1-12 → P1-1 Stripe.
 
