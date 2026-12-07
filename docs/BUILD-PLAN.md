@@ -18,20 +18,20 @@
 
 Nothing of the portal, the agents, Stripe or the customer-site template exists yet.
 
-## 2. Decisions needed before building
+## 2. Decisions
 
-The first four block Phase 0. Recommendations are given so each can be a quick yes or no.
+Agreed by Andrew on 07/12/2026.
 
-| # | Decision | Recommendation | Why |
+| # | Decision | Agreed | Notes |
 |---|---|---|---|
-| D1 | Database (manual §11) | **Cloudflare D1** with Drizzle ORM | Everything else is on Cloudflare; small per-tenant data; no server to run. Move to Postgres (via Hyperdrive) only if reporting outgrows it |
-| D2 | Email sending (manual §11) | **Cloudflare Email Service** for sending; **Email Routing** for inbound. Postmark as the fallback | One vendor, one bill; inbound and outbound in the same Worker |
-| D3 | Portal domain (manual §11) | `portal.wearemadcreative.com` (already in the code). Use `portal.madcreative.online` until the main domain moves | A Worker can only take a custom domain whose DNS is on Cloudflare, so the portal needs `wearemadcreative.com`'s DNS moved first (see P0-2) |
-| D4 | Customer sites on Workers or Pages | **Workers with static assets**, as this site already is | Cloudflare now steers new projects to Workers; one deploy model for us and every customer. Manual §2.3/§2.1 say Pages and need updating |
-| D5 | When a change is "used" | Counted when the customer **accepts the scope** (before work starts); given back if the request is abandoned before a preview | The manual says the agent tells them the count first, but not when it's taken from the allowance |
-| D6 | One-off build fee (manual §11) | Needed before Phase 1 Checkout. Suggest a Stripe one-off price added to the first Checkout | Pilot customers can be set up by hand until it's decided |
-| D7 | Who can see previews | Unguessable preview URLs with `noindex`, opened from the portal. No login on the preview itself | Customers' staff need to view them on phones; Cloudflare Access would make them sign in twice |
-| D8 | Agent models | Claude **Opus 5.5** for Orchestrator and Builder; **Haiku 5.5** for Intake and Comms; **Sonnet 5.5** for QA | Keeps cost per change down where the work is simple. Revisit with the cost-per-site figures from P1-9 |
+| D1 | Database (manual §11) | **Cloudflare D1** with Drizzle ORM | Move to Postgres (via Hyperdrive) only if reporting outgrows it |
+| D2 | Email (manual §11) | **Cloudflare Email Service** to send, **Email Routing** to receive | Postmark is the fallback if delivery rates are poor |
+| D3 | Portal domain (manual §11) | **`portal.madcreative.online`** for now | Moving `wearemadcreative.com` DNS (P0-2) no longer blocks the portal. When the portal goes live, `links.clientLogin` and the `/site-config.json` CORS rule in `public/_headers` change from `portal.wearemadcreative.com` to this address (P1-11) |
+| D4 | Customer site hosting | **Cloudflare Workers with static assets**, as this site is | Manual §2.1, §2.3 and §7 say Pages and need updating |
+| D5 | When a change is used | When the customer **accepts the scope**, before work starts | Given back if the request is dropped before a preview is ready |
+| D6 | One-off build fee | **Decide later**, before Phase 3 self-serve onboarding | Pilot customers are set up by hand; Checkout covers the monthly plan only until then |
+| D7 | Who can see previews | **Anyone with the link**: unguessable URL with `noindex`, opened from the portal or the email | No sign-in on the preview itself |
+| D8 | Agent models | **Mixed by job**: Opus 5.5 for Orchestrator and Builder, Sonnet 5.5 for QA, Haiku 5.5 for Intake and Comms | Reviewed once the pilot's cost-per-change figures are in (P1-9) |
 
 ## 3. What gets built (repos)
 
@@ -51,7 +51,7 @@ Everything Phase 1 depends on. No customer-facing features.
 | # | Task | Done when |
 |---|---|---|
 | P0-1 | Fix automatic builds: Cloudflare GitHub app has access to the repos; pushes to `main` build without a manual start | A push builds by itself |
-| P0-2 | Move `wearemadcreative.com` DNS to Cloudflare (same steps as `madcreative.online`; copy mail records first) | Zone active, email still arriving, old site unchanged |
+| P0-2 | Move `wearemadcreative.com` DNS to Cloudflare (same steps as `madcreative.online`; copy mail records first). Not blocking: the portal starts on `portal.madcreative.online` (D3); needed before the marketing site goes live | Zone active, email still arriving, old site unchanged |
 | P0-3 | Switch on preview URLs for branch builds. They need the `workers.dev` address enabled, which was switched off on 07/12/2026; the `noindex` rule already covers it | A branch push gives a working preview URL |
 | P0-4 | Create `madcreative-platform` with D1, Queues, R2, Workers Builds, lint, typecheck and tests in CI | Empty portal deploys to `portal.madcreative.online` |
 | P0-5 | DB schema (manual §7 tables) with a `tenant_id` on every row and one query helper that always filters by it; migrations | Schema migrates; a test proves one tenant can't read another's rows |
@@ -76,7 +76,7 @@ Three pilot customers. **Andrew approves every change before the customer sees i
 | P1-8 | Portal page 6 **Billing**, Phase 1 version: plan, allowance, link to the Stripe Customer Portal | Top-ups come in Phase 2 |
 | P1-9 | Basic stats: Web Analytics `siteTag` per site, nightly pull into `stats_daily`, uptime and SSL check every 5 minutes; cost per site and per change logged | Feeds the Dashboard snapshot |
 | P1-10 | Admin view (minimal): list of tenants and the approval queue for Andrew | Full admin view is Phase 3 |
-| P1-11 | Turn on "Client login" on the marketing site (`clientLoginEnabled: true`) | Only when the first pilot is live |
+| P1-11 | Turn on "Client login" on the marketing site (`clientLoginEnabled: true`), pointing at `portal.madcreative.online`; update the CORS rule in `public/_headers` to match | Only when the first pilot is live |
 | P1-12 | Launch checks: OWASP top 10 review, WCAG 2.2 AA, Dashboard under 2 s on 4G, GDPR DPA in sign-up, audit log on every approval and deploy | Gate for inviting pilots |
 
 ## 6. Phase 2 — Retention (about 6–8 weeks)
@@ -122,7 +122,8 @@ Exit: a new customer goes live without Andrew's involvement.
 | Hosting on Cloudflare **Pages** (§2.1 step 7, §2.3, §7) | This site runs on **Workers with static assets**; customer sites should match (D4) | Replace "Pages" with "Workers" |
 | Preview URLs (§2.1 step 4) | Need `workers.dev` switched on; it's currently off | Note that previews live on `workers.dev` with `noindex` |
 | Stats: Pages has no uptime figure (§6) | Still true on Workers; the 5-minute cron check stands | Change "Pages" to "Workers" |
-| Portal domain open (§11) | Code already assumes `portal.wearemadcreative.com` | Close the question once D3 is agreed |
+| Portal domain open (§11) | Agreed: `portal.madcreative.online` for now (D3) | Close the question; note the move to `portal.wearemadcreative.com` later |
+| D1 / Postgres and email provider open (§11) | Agreed: D1 and Cloudflare Email (D1, D2) | Close both questions |
 
 ## 10. Risks
 
@@ -136,6 +137,7 @@ Exit: a new customer goes live without Andrew's involvement.
 
 ## 11. Next steps
 
-1. Agree D1–D4 (database, email, portal domain, Workers vs Pages).
-2. Do P0-1 to P0-3 (builds, DNS for `wearemadcreative.com`, preview URLs): these are dashboard settings, not code.
-3. Create `madcreative-platform` and start P0-4.
+1. Do P0-1 and P0-3 in the Cloudflare and GitHub dashboards: automatic builds, then preview URLs (switch `workers.dev` back on).
+2. Create `madcreative-platform` with D1, Queues and R2, deployed to `portal.madcreative.online` (P0-4).
+3. Update the operating manual with the decisions in §2 and the differences in §9.
+4. P0-2 (moving `wearemadcreative.com` DNS) can happen any time before the marketing site launches.
