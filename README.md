@@ -1,7 +1,19 @@
-# wearemadcreative.com: home page
+# wearemadcreative.com
 
 React + Vite + TypeScript, prerendered to static HTML at build time and deployed to Cloudflare Pages.
 Built from `handoff/BRIEF.md` (design R3 B "Soft Power").
+
+## Pages
+
+| URL | What it is |
+|---|---|
+| `/` | Home page |
+| `/journal/` | Journal: articles, projects, and the Design and Marketing approach |
+| `/journal/<slug>/` | One page per article (20) |
+| `/work/<slug>/` | One page per client project (11) |
+| `/privacy/` | Privacy policy |
+
+Every page is listed in `src/routes.tsx`, which also sets its title, description and social image.
 
 ## Commands
 
@@ -11,6 +23,7 @@ Built from `handoff/BRIEF.md` (design R3 B "Soft Power").
 | `npm run dev` | Local dev server at http://localhost:5173 |
 | `npm run build` | Type-check, build, and prerender the page into `dist/` |
 | `npm run preview` | Serve `dist/` locally |
+| `npm run import-content` | Re-import the journal from `content/` (see below) |
 | `npm run og` | Re-render `public/og-image.png` (1200×630) from `handoff/graphics/hero-composition.svg` |
 
 ## Where things live
@@ -24,8 +37,20 @@ Built from `handoff/BRIEF.md` (design R3 B "Soft Power").
   `src/components/ShapeStage.tsx`, which scales the shapes to the stage.
 - `src/styles/design-tokens.css`: design tokens, unchanged from the handoff. Responsive sizes are in
   `src/styles/global.css`.
-- `scripts/prerender.mjs`: writes the server-rendered HTML into `dist/index.html`, so the page works and
-  paints without JavaScript.
+- `scripts/prerender.mjs`: writes every route's server-rendered HTML into `dist/`, plus `sitemap.xml`, so
+  pages work and paint without JavaScript. The home page (`index.html`) hydrates fully; every other page
+  uses `page.html` and only hydrates the header (for the mobile menu).
+
+## Journal content
+
+The articles, projects and Design/Marketing copy were moved from the old WordPress site in December 2026.
+
+- `content/`: the source, as copied from WordPress (`content/wordpress/`) plus `projects.json` and
+  `approach.json`, which hold the project write-ups, alt text and image lists.
+- `scripts/import-content.mjs` turns that into `src/content/*.json` (clean HTML, excerpts, reading time),
+  `public/media/**` (WebP images at 640 and 1280px) and `public/_redirects` (old WordPress URLs → new
+  pages). Edit `content/`, then run `npm run import-content`. Don't edit the generated files by hand.
+- The images are committed, because the old site's copies disappear when the domain moves over.
 
 ## Cloudflare Pages
 

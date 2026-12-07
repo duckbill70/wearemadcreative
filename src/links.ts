@@ -20,7 +20,7 @@ export const links = {
     { id: 'work', label: 'Work', href: '/#work' },
     { id: 'mentoring', label: 'Mentoring', href: '/#mentoring' },
     { id: 'journal', label: 'Journal', href: '/journal/' },
-    { id: 'about', label: 'About', href: '/#about' },
+    { id: 'about', label: 'About', href: '/about/' },
   ],
   startProject: '/#contact',
   // Until a booking tool is chosen, a discovery call is booked by email
@@ -29,5 +29,8 @@ export const links = {
   email: `mailto:${email}`,
   privacy: '/privacy/',
   service: (slug: string) => `/services/${slug}/`,
+  journal: '/journal/',
+  article: (slug: string) => `/journal/${slug}/`,
+  projects: '/journal/#projects',
   project: (slug: string) => `/work/${slug}/`,
 };

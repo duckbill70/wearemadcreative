@@ -1,20 +1,20 @@
 import type { CSSProperties } from 'react';
+import { coverOf, projectBySlug } from '../content/projects';
 import { links } from '../links';
+import { Picture } from './Picture';
 import styles from './Work.module.css';
 
 interface Project {
   slug: string;
   name: string;
   services: string;
-  /** Real photography from wearemadcreative.com, once supplied. */
-  image?: { src: string; alt: string };
-  /** Placeholder art shown until the photo arrives. */
+  /** Placeholder art, shown only if the project has no imported photography. */
   placeholder: { bg: string; shape: CSSProperties };
 }
 
 const PROJECTS: Project[] = [
   {
-    slug: 'royal-engineers-museum',
+    slug: 'royal-engineers',
     name: 'Royal Engineers Museum',
     services: 'Exhibition, print & illustrated map',
     placeholder: {
@@ -40,9 +40,9 @@ const PROJECTS: Project[] = [
     },
   },
   {
-    slug: 'mount-ephraim-gardens',
-    name: 'Mount Ephraim Gardens',
-    services: 'Social, hosting & SEO',
+    slug: 'amethyst-horticulture',
+    name: 'Amethyst Horticulture',
+    services: 'Trade ordering website',
     placeholder: {
       bg: '#F3EEDC',
       shape: {
@@ -57,9 +57,9 @@ const PROJECTS: Project[] = [
     },
   },
   {
-    slug: 'faversham-unlisted',
-    name: 'Faversham Unlisted',
-    services: 'Website & illustrated map',
+    slug: 'be-spoke-strategies',
+    name: 'be.spoke strategies',
+    services: 'Logo, branding & website',
     placeholder: {
       bg: '#E5E8F6',
       shape: { left: '30%', top: '15%', width: '40%', height: '70%', borderRadius: '50%', background: 'var(--mc-orb-lavender)' },
@@ -75,32 +75,31 @@ export function Work() {
         Making Kent brands a little madder.
       </h2>
       <ul className={styles.grid}>
-        {PROJECTS.map((p) => (
-          <li key={p.slug}>
-            <a className={styles.card} href={links.project(p.slug)}>
-              <span className={styles.media} style={{ background: p.placeholder.bg }}>
-                {p.image ? (
-                  <img
-                    className={styles.photo}
-                    src={p.image.src}
-                    alt={p.image.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <>
-                    <span className={styles.shape} style={p.placeholder.shape} aria-hidden="true" />
-                    <span className={styles.glass}>Project imagery</span>
-                  </>
-                )}
-              </span>
-              <span className={styles.meta}>
-                <span className={styles.name}>{p.name}</span>
-                <span className={styles.services}>{p.services}</span>
-              </span>
-            </a>
-          </li>
-        ))}
+        {PROJECTS.map((p) => {
+          // Real photography, imported from the old site (scripts/import-content.mjs)
+          const project = projectBySlug(p.slug);
+          const photo = project && coverOf(project);
+          return (
+            <li key={p.slug}>
+              <a className={styles.card} href={links.project(p.slug)}>
+                <span className={styles.media} style={{ background: p.placeholder.bg }}>
+                  {photo ? (
+                    <Picture img={photo} sizes="(max-width: 767px) 100vw, 648px" alt="" className={styles.photo} />
+                  ) : (
+                    <>
+                      <span className={styles.shape} style={p.placeholder.shape} aria-hidden="true" />
+                      <span className={styles.glass}>Project imagery</span>
+                    </>
+                  )}
+                </span>
+                <span className={styles.meta}>
+                  <span className={styles.name}>{p.name}</span>
+                  <span className={styles.services}>{p.services}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

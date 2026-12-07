@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { links } from '../links';
 import styles from './Header.module.css';
 
-type NavId = (typeof links.nav)[number]['id'];
+export type NavId = (typeof links.nav)[number]['id'];
 
 interface HeaderProps {
   /** The nav item shown as current (the black pill). The approved home design shows Services. */

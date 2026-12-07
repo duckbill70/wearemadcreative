@@ -56,10 +56,44 @@ function siteHead(beaconToken: string | undefined): Plugin {
   };
 }
 
+/**
+ * Dev server: renders every page except the home page on the server, like the production build,
+ * using page.html (the home page is index.html and renders in the browser in dev).
+ */
+function devPages(): Plugin {
+  return {
+    name: 'mc-dev-pages',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = (req.url ?? '/').split('?')[0];
+        if (url === '/' || url === '/index.html' || /\.[a-z0-9]+$/i.test(url) || /^\/(@|src\/|node_modules\/)/.test(url)) {
+          return next();
+        }
+        try {
+          const path = url.endsWith('/') ? url : `${url}/`;
+          const mod = await server.ssrLoadModule('/src/entry-server.tsx');
+          const route = mod.routes.find((r: { path: string }) => r.path === path);
+          if (!route) return next();
+          const template = readFileSync(fileURLToPath(new URL('./page.html', import.meta.url)), 'utf8');
+          const html = (await server.transformIndexHtml(url, template))
+            .replace('<!--app-head-->', mod.renderHead(route))
+            .replace('<!--app-html-->', mod.render(path));
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(html);
+        } catch (e) {
+          server.ssrFixStacktrace(e as Error);
+          next(e);
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
-    plugins: [react(), siteHead(env.CF_BEACON_TOKEN)],
+    plugins: [react(), siteHead(env.CF_BEACON_TOKEN), devPages()],
     css: {
       modules: { generateScopedName: 'mc-[local]-[hash:base64:5]' },
     },
@@ -67,7 +101,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           home: fileURLToPath(new URL('./index.html', import.meta.url)),
-          privacy: fileURLToPath(new URL('./privacy/index.html', import.meta.url)),
+          page: fileURLToPath(new URL('./page.html', import.meta.url)),
         },
       },
     },

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { Header } from './Header';
+import { Header, type NavId } from './Header';
 import { Footer } from './Footer';
 
 interface LayoutProps {
-  current?: Parameters<typeof Header>[0]['current'];
+  current?: NavId;
   onPrivacyPage?: boolean;
   children: ReactNode;
 }
@@ -15,7 +15,10 @@ export function Layout({ current, onPrivacyPage, children }: LayoutProps) {
         Skip to content
       </a>
       <div className="container">
-        <Header current={current} />
+        {/* On pages without other interactive parts, only this header is hydrated (src/entries/static.tsx). */}
+        <div id="header-island" data-current={current ?? ''}>
+          <Header current={current} />
+        </div>
         <main id="main" tabIndex={-1}>
           {children}
         </main>

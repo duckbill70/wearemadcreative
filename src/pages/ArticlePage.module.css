@@ -1,0 +1,150 @@
+.cover {
+  max-width: 1100px;
+  margin-bottom: 56px;
+  border-radius: var(--mc-radius-lg);
+  overflow: hidden;
+  background: var(--mc-surface);
+}
+
+.coverImg {
+  width: 100%;
+  height: auto;
+}
+
+/* Article body, from WordPress */
+.prose {
+  max-width: 720px;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--mc-ink-soft);
+}
+
+.prose > * + * {
+  margin-top: 20px;
+}
+
+.prose h2,
+.prose h3 {
+  color: var(--mc-ink);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.prose h2 {
+  margin-top: 48px;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+}
+
+.prose h3 {
+  margin-top: 36px;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.prose strong {
+  color: var(--mc-ink);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--mc-ink);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.prose a:hover {
+  color: var(--mc-link-hover);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose li + li {
+  margin-top: 6px;
+}
+
+.prose blockquote {
+  padding-left: 20px;
+  border-left: 3px solid var(--mc-teal);
+  color: var(--mc-ink);
+}
+
+.prose figure {
+  margin: 40px 0;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--mc-radius-row);
+}
+
+.prose figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.more {
+  margin-top: 96px;
+  padding: 48px 0 80px;
+  border-top: 1px solid var(--mc-line);
+}
+
+.moreTitle {
+  margin-bottom: 36px;
+  font-size: var(--mc-fs-h2);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.moreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+@media (max-width: 1199px) {
+  .moreGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .moreGrid li:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .cover {
+    margin-bottom: 36px;
+    border-radius: 24px;
+  }
+
+  .prose {
+    font-size: 17px;
+  }
+
+  .prose h2 {
+    font-size: 25px;
+  }
+
+  .more {
+    margin-top: 64px;
+    padding: 36px 0 56px;
+  }
+
+  .moreGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .moreGrid li:nth-child(3) {
+    display: block;
+  }
+}
