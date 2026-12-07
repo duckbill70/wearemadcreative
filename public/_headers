@@ -13,3 +13,14 @@
 /site-config.json
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: https://portal.wearemadcreative.com
+
+# Test addresses only: keep them out of search results so they don't compete with
+# wearemadcreative.com. These rules match by hostname, so they don't apply on the live domain.
+https://madcreative.online/*
+  X-Robots-Tag: noindex, nofollow
+
+https://www.madcreative.online/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
