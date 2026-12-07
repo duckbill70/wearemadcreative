@@ -1,0 +1,13 @@
+// Cloudflare deploy settings. The site is fully prerendered static files, so the Worker only
+// serves ./dist (built by `npm run build`). Having this file stops Wrangler auto-configuring the
+// project, which adds @cloudflare/vite-plugin and breaks the SSR prerender step.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wearemadcreative",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
