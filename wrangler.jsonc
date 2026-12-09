@@ -7,6 +7,11 @@
   // The madcreative Cloudflare account (not Clearwater Tech).
   "account_id": "4b79b762d7bd6df65d63623e08a81c8d",
   "compatibility_date": "2026-12-03",
+  // The site answers on madcreative.online and www. Custom domains: Cloudflare makes the DNS records.
+  "routes": [
+    { "pattern": "madcreative.online", "custom_domain": true },
+    { "pattern": "www.madcreative.online", "custom_domain": true }
+  ],
   // Branch previews live on workers.dev; public/_headers marks them noindex. Set here so a deploy
   // can't switch them off.
   "workers_dev": true,
