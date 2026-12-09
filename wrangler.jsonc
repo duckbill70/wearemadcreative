@@ -4,6 +4,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wearemadcreative",
+  // The madcreative Cloudflare account (not Clearwater Tech).
+  "account_id": "4b79b762d7bd6df65d63623e08a81c8d",
   "compatibility_date": "2026-12-03",
   // Branch previews live on workers.dev; public/_headers marks them noindex. Set here so a deploy
   // can't switch them off.
